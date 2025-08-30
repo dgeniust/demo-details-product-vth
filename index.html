@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="banner" id="banner">
+        <div class="concert-container">
+        <!-- Left Panel - Event Information -->
+        <div class="info-panel">
+            <div>
+                <h1 class="concert-title">SUPERFEST 2025 - Concert Mùa Hè Rực Sáng</h1>
+                
+                <div class="event-details">
+                    <div class="detail-row">
+                        <span class="detail-icon">🗓️</span>
+                        <div>19:30 - 23:30, 17 Tháng 10, 2025</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-icon">📍</span>
+                        <div>
+                            <div class="venue-name">Trung tâm Triển lãm Việt Nam (VEC)</div>
+                            <div class="venue-address">3VQ8+24C, Xã Đông Hội, Huyện Đông Anh, Thành Phố Hà Nội</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="pricing">
+                    <div class="price-label">Giá từ</div>
+                    <div class="price-amount">800.000 ₫</div>
+                </div>
+                
+                <button class="buy-btn" id="buy-btn" onclick="handleTicketPurchase()">Mua vé ngay</button>
+            </div>
+        </div>
+
+        <!-- Right Panel - Concert Poster -->
+        <div class="event-banner" id="event-banner">
+
+            <!-- Main Content -->
+            <!-- <div class="main-logo">SUPERFEST</div> -->
+        </div>
+    </div>
+    </div>
+    <div class="content">
+        <div class="left-content">
+            <div class="detail-content">
+                <h2>Giới thiệu</h2>
+                <div class="intro-content" id="intro-content">
+                <p><b style="color: red;">* Cổng bán vé chính thức mở lúc 13:15 ngày 21.08.2025</b></p>
+                <p><b>SUPERFEST 2025 – CONCERT MÙA HÈ RỰC SÁNG</b></p>
+                <p>20 nghệ sĩ, 1 concert, 1 mùa hè bất tận và đầy cảm xúc!</p>
+                <p>Đại tiệc âm nhạc bùng nổ nhất chính thức trở lại tại Hà Nội với phiên bản nâng cấp chưa từng có – nơi ánh sáng, âm nhạc và cảm xúc cùng chạm đỉnh!</p>
+                <p><b>SUPERFEST 2025</b> quy tụ 20 nghệ sĩ tài sắc vẹn toàn, mang đến những màn trình diễn độc nhất, lần đầu hội tụ trên một sân khấu đặc biệt nhất trong năm.</p>
+                <p>Đây không chỉ là một concert, mà là hành trình kết nối khán giả và nghệ sĩ...</p>
+                <img src="https://salt.tkbcdn.com/ts/ds/34/ff/82/92737b672b1748c88095f1d80eda168b.jpg" alt="" width="100%">
+                </div>
+                <div class="toggle-btn" id="toggle-btn">Xem thêm ▼</div>
+                
+            </div>
+            
+            <div class="ticket-info" id="zone">
+                <!-- Header -->
+                <div class="ticket-header" id="ticket-toggle">
+                    <div class="ticket-info-header">
+                        <div>Thông tin vé</div>
+                        <span>19:30 - 23:30, 17 Tháng 10, 2025</span>
+                    </div>
+                    <button class="buy-btn" id="buy-btn">Mua vé ngay</button>
+                </div>
+
+                <!-- Body -->
+                <div class="ticket-body" id="ticket-body">
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Kỳ Quan 1 (Seated)</div>
+                        <div class="ticket-price" id="price">3.500.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Kỳ Quan 2 (Seated)</div>
+                        <div class="ticket-price" id="price">3.500.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Ngôi Sao 1 (Seated)</div>
+                        <div class="ticket-price" id="price">2.800.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Ngôi Sao 2 (Seated)</div>
+                        <div class="ticket-price" id="price">2.800.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Siêu Anh (Seated)</div>
+                        <div class="ticket-price" id="price">2.200.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Siêu Chị (Seated)</div>
+                        <div class="ticket-price" id="price">2.200.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Tòa Sáng 1 (Seated)</div>
+                        <div class="ticket-price" id="price">1.800.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Tòa Sáng 2 (Seated)</div>
+                        <div class="ticket-price" id="price">1.800.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Rực Sáng 1 (Seated)</div>
+                        <div class="ticket-price" id="price">1.500.000 đ</div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-name" id="name">Rực Sáng 2 (Seated)</div>
+                        <div class="ticket-price" id="price">1.500.000 đ</div>
+                    </div>
+                </div>
+            </div>
+            <div class="organizer" id="organizer">
+                <h1>Ban tổ chức</h1>
+                <div class="org-content">
+                    <div class="left-org">
+                        <img class="logo" src="https://salt.tkbcdn.com/ts/ds/59/70/88/7513220e7c6a4ec88e9cd788f7e8fa03.jpg" alt="" style="width: 150px; height: 150px;">
+                    </div>
+                    <div class="right-org">
+                        <h1 class="org-name">
+                            Vi21 MEDIA
+                        </h1>
+                        <p class="org-bio">CÔNG TY CỔ PHẦN SỰ KIỆN VÀ TRUYỀN THÔNG VIỆT 21 (Vi21 MEDIA)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="right-content">
+            <img src="https://ticketbox.vn/_next/image?url=https%3A%2F%2Fsalt.tkbcdn.com%2Fts%2Fds%2Fca%2F29%2Feb%2F9fb5349c141264386c321afc8cf1412f.png&w=1920&q=75" alt="Concert Poster" style="width: 300px; height: 500px; padding: 10px;">
+        </div>
+
+    </div>
+
+    <div class="card-ads">
+        <h2>Có thể bạn cũng thích</h2>
+        <div class="event-grid" id="eventGrid"></div>
+        <div class="img-card-ads">
+            <img src="https://ticketbox.vn/_next/image?url=https%3A%2F%2Fsalt.tkbcdn.com%2Fts%2Fds%2Fac%2F7b%2F23%2F49f2ee0a512c82c4b9315116cf67d346.jpg&w=1920&q=75" alt="" style="width: 100%; height: auto; border-radius: 10px;">
+        </div>
+        <div class="event-grid" id="eventGrid2"></div>
+        <div class="more-ads">
+            <button class="btn-more-ads">Xem thêm sự kiện</button>
+        </div>
+    </div>
+    <script>
+        const content = document.getElementById("intro-content");
+        const toggleBtn = document.getElementById("toggle-btn");
+
+        toggleBtn.addEventListener("click", () => {
+        content.classList.toggle("expanded");
+        if (content.classList.contains("expanded")) {
+            toggleBtn.textContent = "Thu gọn ▲";
+        } else {
+            toggleBtn.textContent = "Xem thêm ▼";
+        }
+        });
+        const events = [
+        {
+            img: "https://images.tkbcdn.com/2/608/332/ts/ds/03/21/08/2aff26681043246ebef537f075e2f861.png",
+            title: "The “Traditional Water Puppet Show” - Múa rối nước",
+            price: "Từ 330.000đ",
+            date: "30 tháng 08, 2025"
+        },
+        {
+            img: "https://images.tkbcdn.com/2/608/332/ts/ds/51/b4/2f/753fa09de83c3b675867be409387e713.jpg",
+            title: "MADAME SHOW - NHỮNG ĐƯỜNG CHIM BAY",
+            price: "Từ 650.000đ",
+            date: "31 tháng 08, 2025"
+        },
+        {
+            img: "https://images.tkbcdn.com/2/608/332/ts/ds/23/16/d4/f8970e22447cc683c0b872a392382af3.jpg",
+            title: "[BẾN THÀNH] Đêm nhạc Minh Tuyết - Phạm Quỳnh Anh",
+            price: "Từ 500.000đ",
+            date: "05 tháng 09, 2025"
+        },
+        {
+            img: "https://images.tkbcdn.com/2/608/332/ts/ds/93/89/ba/810a508e534e10da4ec911fabd9badf9.jpg",
+            title: "SOUND HEALING CONCERT",
+            price: "Từ 2.700.000đ",
+            date: "06 tháng 09, 2025"
+        },
+        {
+            img: "https://images.tkbcdn.com/2/608/332/ts/ds/39/73/a8/28010109be7d4dea1121714d90cd803e.png",
+            title: "[CONCERT ENCORE] ANH TRAI VƯỢT NGÀN CHÔNG GAI DAY7, DAY8",
+            price: "Từ 800.000đ",
+            date: "06 tháng 09, 2025"
+        },
+        {
+            img: "https://images.tkbcdn.com/2/608/332/ts/ds/00/da/43/721c4aa81323d76cdaf32cd3242cbee1.jpg",
+            title: "[BẾN THÀNH] Đêm nhạc Trung Quân - Myra Trần",
+            price: "Từ 500.000đ",
+            date: "06 tháng 09, 2025"
+        },
+        {
+            img: "https://images.tkbcdn.com/2/608/332/ts/ds/f5/b9/1b/d3dc896b42999f4e0a12c8ecd08fde2f.jpg",
+            title: "EM XINH 'SAY HI' CONCERT - ĐÊM 1",
+            price: "Từ 800.000đ",
+            date: "13 tháng 09, 2025"
+        },
+        {
+            img: "https://images.tkbcdn.com/2/608/332/ts/ds/1e/99/e6/251e892b04337ef43e277ac8ec25112b.png",
+            title: "HBAShow: Hoàng Hải x Bạch Công Khanh 'Mùa Thu Cho Em'",
+            price: "Từ 850.000đ",
+            date: "13 tháng 09, 2025"
+        }
+        ];
+
+        const eventGrid = document.getElementById("eventGrid");
+        const eventGrid2 = document.getElementById("eventGrid2");
+
+        events.forEach(event => {
+        const card = document.createElement("div");
+        card.className = "event-card";
+        card.innerHTML = `
+            <img src="${event.img}" alt="${event.title}">
+            <div class="event-content">
+            <div class="event-title">${event.title}</div>
+            <div class="event-price">${event.price}</div>
+            <div class="event-date">${event.date}</div>
+            </div>
+        `;
+        eventGrid.appendChild(card);
+        });
+        events.slice(0, 4).forEach(event => {
+            const card = document.createElement("div");
+            card.className = "event-card";
+            card.innerHTML = `
+                <img src="${event.img}" alt="${event.title}">
+                <div class="event-content">
+                <div class="event-title">${event.title}</div>
+                <div class="event-price">${event.price}</div>
+                <div class="event-date">${event.date}</div>
+                </div>
+            `;
+            eventGrid2.appendChild(card);
+        });
+
+        const buyBtn = document.getElementById("buy-btn");
+        buyBtn.addEventListener("click", () => {
+            window.location.href = "events.html";
+        });
+    </script>
+  
+    
+</body>
+</html>

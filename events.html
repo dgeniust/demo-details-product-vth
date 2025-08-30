@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUPERFEST 2025 - Sơ đồ ghế</title>
+  <link rel="stylesheet" href="events.css">
+</head>
+<body>
+  <!-- Canvas container -->
+  <div class="canvas-container">
+    <canvas id="stageCanvas"></canvas>
+    <div class="zoom-controls">
+      <button class="zoom-btn" id="zoomIn">+</button>
+      <button class="zoom-btn" id="resetZoom">⟲</button>
+      <button class="zoom-btn" id="zoomOut">-</button>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="event-header">
+      <div class="event-title">SUPERFEST 2025<br>Concert Mùa Hè Rực Sáng</div>
+      <div class="event-info">
+        <div class="info-row">
+          <span class="icon">🕰️</span>
+          <span>19:30, 17 tháng 10, 2025</span>
+        </div>
+        <div class="info-row">
+          <span class="icon">📍</span>
+          <span>Trung tâm Triển lãm Việt Nam (VEC)</span>
+        </div>
+        <div class="info-row">
+          <span class="icon">🎵</span>
+          <span>Live Performance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-section">
+      <h3 class="price-title">Bảng Giá Vé</h3>
+      
+      <div class="price-item" data-zone="red">
+        <div class="price-left">
+          <span class="price-color" style="background: linear-gradient(45deg, #ff4757, #ff6b6b);"></span>
+          <span class="price-name">Kỳ Quan</span>
+        </div>
+        <span class="price-amount">3.500.000đ</span>
+      </div>
+
+      <div class="price-item" data-zone="blue">
+        <div class="price-left">
+          <span class="price-color" style="background: linear-gradient(45deg, #3742fa, #5352ed);"></span>
+          <span class="price-name">Ngôi Sao</span>
+        </div>
+        <span class="price-amount">2.800.000đ</span>
+      </div>
+
+      <div class="price-item" data-zone="yellow">
+        <div class="price-left">
+          <span class="price-color" style="background: linear-gradient(45deg, #ffa502, #ff9f43);"></span>
+          <span class="price-name">Tòa Sáng</span>
+        </div>
+        <span class="price-amount">1.800.000đ</span>
+      </div>
+    </div>
+
+    <div class="buy-section">
+      <button class="buy-btn">Mua Vé Ngay</button>
+    </div>
+
+    <div class="legend">
+      <div class="legend-title">Chú Thích</div>
+      <div class="legend-item">
+        <span class="legend-color" style="background: #ff4757;"></span>
+        <span>Khu vực VIP gần sân khấu nhất</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background: #3742fa;"></span>
+        <span>Khu vực cao cấp tầm nhìn tốt</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background: #ffa502;"></span>
+        <span>Khu vực tiêu chuẩn giá tốt</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("stageCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+    let selectedZone = null;
+
+    const scaleStep = 0.15;
+    const maxScale = 3;
+    const minScale = 0.5;
+
+    // Resize canvas
+    function resizeCanvas() {
+      const container = canvas.parentElement;
+      const rect = container.getBoundingClientRect();
+      canvas.width = rect.width - 40;
+      canvas.height = rect.height - 40;
+      drawScene();
+    }
+
+    // Initialize
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Mouse/touch events for panning
+    canvas.addEventListener('mousedown', startDrag);
+    canvas.addEventListener('mousemove', drag);
+    canvas.addEventListener('mouseup', endDrag);
+    canvas.addEventListener('mouseleave', endDrag);
+    
+    // Touch events
+    canvas.addEventListener('touchstart', handleTouch);
+    canvas.addEventListener('touchmove', handleTouch);
+    canvas.addEventListener('touchend', endDrag);
+
+    // Wheel for zoom
+    canvas.addEventListener('wheel', handleWheel);
+
+    function startDrag(e) {
+      isDragging = true;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      canvas.style.cursor = 'grabbing';
+    }
+
+    function drag(e) {
+      if (!isDragging) return;
+      
+      const deltaX = e.clientX - lastMouseX;
+      const deltaY = e.clientY - lastMouseY;
+      
+      panX += deltaX / scale;
+      panY += deltaY / scale;
+      
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      
+      drawScene();
+    }
+
+    function endDrag() {
+      isDragging = false;
+      canvas.style.cursor = 'grab';
+    }
+
+    function handleTouch(e) {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        const touch = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        const mouseEvent = new MouseEvent(e.type.replace('touch', 'mouse'), {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        canvas.dispatchEvent(mouseEvent);
+      }
+    }
+
+    function handleWheel(e) {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const wheel = e.deltaY < 0 ? 1 : -1;
+      const zoom = Math.exp(wheel * 0.1);
+      const newScale = Math.min(Math.max(minScale, scale * zoom), maxScale);
+      
+      if (newScale !== scale) {
+        const factor = newScale / scale - 1;
+        panX -= (x - canvas.width / 2) * factor / scale;
+        panY -= (y - canvas.height / 2) * factor / scale;
+        scale = newScale;
+        drawScene();
+      }
+    }
+
+    // Drawing functions
+    function drawScene() {
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Apply transformations
+      ctx.translate(canvas.width / 2 + panX, canvas.height / 2 + panY);
+      ctx.scale(scale, scale);
+
+      // Draw stage with glow effect
+      drawStage();
+      
+      // Draw seating areas
+      drawSeatingArea(-200, 100, 'red', 'KỲ QUAN 1', 150, 80);
+      drawSeatingArea(50, 100, 'red', 'KỲ QUAN 2', 150, 80);
+      
+      drawSeatingArea(-200, 220, 'blue', 'NGÔI SAO 1', 150, 80);
+      drawSeatingArea(50, 220, 'blue', 'NGÔI SAO 2', 150, 80);
+      
+      drawSeatingArea(-200, 340, 'yellow', 'TÒA SÁNG 1', 150, 80);
+      drawSeatingArea(50, 340, 'yellow', 'TÒA SÁNG 2', 150, 80);
+
+      // Draw connecting paths
+      drawPaths();
+
+      ctx.restore();
+    }
+
+    function drawStage() {
+      // Stage glow
+      ctx.save();
+      ctx.shadowColor = '#4ecdc4';
+      ctx.shadowBlur = 30;
+      
+      // Main stage
+      const gradient = ctx.createLinearGradient(-100, -50, 100, 10);
+      gradient.addColorStop(0, '#2c3e50');
+      gradient.addColorStop(0.5, '#34495e');
+      gradient.addColorStop(1, '#2c3e50');
+      
+      ctx.fillStyle = gradient;
+      ctx.fillRect(-100, -50, 200, 80);
+      
+      // Stage border
+      ctx.strokeStyle = '#4ecdc4';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(-100, -50, 200, 80);
+      
+      // Stage text
+      ctx.fillStyle = '#4ecdc4';
+      ctx.font = 'bold 24px Inter';
+      ctx.textAlign = 'center';
+      ctx.fillText('🎤 STAGE', 0, -5);
+      
+      // Spotlight effects
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.globalAlpha = 0.3;
+        ctx.fillStyle = '#4ecdc4';
+        ctx.beginPath();
+        ctx.arc(-80 + i * 40, -10, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      
+      ctx.restore();
+    }
+
+    function drawSeatingArea(x, y, color, label, width, height) {
+      ctx.save();
+      
+      const isSelected = selectedZone === color;
+      
+      // Glow effect for selected zone
+      if (isSelected) {
+        ctx.shadowColor = getZoneColor(color);
+        ctx.shadowBlur = 20;
+      }
+      
+      // Seating area background
+      const gradient = ctx.createLinearGradient(x, y, x + width, y + height);
+      const baseColor = getZoneColor(color);
+      gradient.addColorStop(0, baseColor + '40');
+      gradient.addColorStop(0.5, baseColor + '20');
+      gradient.addColorStop(1, baseColor + '40');
+      
+      ctx.fillStyle = gradient;
+      ctx.fillRect(x, y, width, height);
+      
+      // Border
+      ctx.strokeStyle = baseColor;
+      ctx.lineWidth = isSelected ? 3 : 2;
+      ctx.strokeRect(x, y, width, height);
+      
+      // Draw individual seats
+      drawSeats(x, y, width, height, color);
+      
+      // Label
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 14px Inter';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, x + width/2, y + height/2 + 5);
+      
+      // Capacity info
+      ctx.font = '10px Inter';
+      ctx.fillStyle = '#ccc';
+      ctx.fillText('120 ghế', x + width/2, y + height/2 + 20);
+      
+      ctx.restore();
+    }
+
+    function drawSeats(x, y, width, height, color) {
+      const rows = 8;
+      const seatsPerRow = 12;
+      const seatSize = 3;
+      const spacing = 1;
+      
+      const startX = x + 10;
+      const startY = y + 10;
+      const totalWidth = width - 20;
+      const totalHeight = height - 30;
+      
+      ctx.fillStyle = getZoneColor(color) + '80';
+      
+      for (let row = 0; row < rows; row++) {
+        for (let seat = 0; seat < seatsPerRow; seat++) {
+          const seatX = startX + (seat * (totalWidth / seatsPerRow));
+          const seatY = startY + (row * (totalHeight / rows));
+          
+          ctx.fillRect(seatX, seatY, seatSize, seatSize);
+        }
+      }
+    }
+
+    function drawPaths() {
+      ctx.strokeStyle = '#4a5568';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]);
+      
+      // Main aisle
+      ctx.beginPath();
+      ctx.moveTo(-25, 30);
+      ctx.lineTo(-25, 450);
+      ctx.moveTo(25, 30);
+      ctx.lineTo(25, 450);
+      ctx.stroke();
+      
+      ctx.setLineDash([]);
+    }
+
+    function getZoneColor(zone) {
+      switch(zone) {
+        case 'red': return '#ff4757';
+        case 'blue': return '#3742fa';
+        case 'yellow': return '#ffa502';
+        default: return '#fff';
+      }
+    }
+
+    // Zoom controls
+    document.getElementById("zoomIn").onclick = () => {
+      if (scale < maxScale) {
+        scale = Math.min(maxScale, scale + scaleStep);
+        drawScene();
+      }
+    };
+
+    document.getElementById("zoomOut").onclick = () => {
+      if (scale > minScale) {
+        scale = Math.max(minScale, scale - scaleStep);
+        drawScene();
+      }
+    };
+
+    document.getElementById("resetZoom").onclick = () => {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      selectedZone = null;
+      drawScene();
+      updatePriceItems();
+    };
+
+    // Price item interactions
+    document.querySelectorAll('.price-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const zone = item.getAttribute('data-zone');
+        selectedZone = selectedZone === zone ? null : zone;
+        updatePriceItems();
+        drawScene();
+      });
+    });
+
+    function updatePriceItems() {
+      document.querySelectorAll('.price-item').forEach(item => {
+        const zone = item.getAttribute('data-zone');
+        if (selectedZone === zone) {
+          item.style.background = 'rgba(78, 205, 196, 0.2)';
+          item.style.borderColor = '#4ecdc4';
+        } else {
+          item.style.background = 'rgba(255, 255, 255, 0.05)';
+          item.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+        }
+      });
+    }
+
+    // Buy button
+    document.querySelector('.buy-btn').addEventListener('click', () => {
+      if (selectedZone) {
+        alert(`🎫 Đang chuyển đến trang thanh toán cho khu vực ${selectedZone === 'red' ? 'Kỳ Quan' : selectedZone === 'blue' ? 'Ngôi Sao' : 'Tòa Sáng'}!`);
+      } else {
+        alert('📍 Vui lòng chọn khu vực ghế trước khi mua vé!');
+      }
+    });
+
+    // Animation loop for subtle effects
+    function animate() {
+      // Add subtle pulsing effect to stage
+      const time = Date.now() * 0.001;
+      ctx.save();
+      
+      // Redraw if needed
+      requestAnimationFrame(animate);
+      ctx.restore();
+    }
+
+    // Start animation
+    animate();
+    
+    // Initial draw
+    drawScene();
+  </script>
+</body>
+</html>
